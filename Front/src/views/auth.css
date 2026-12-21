@@ -1,0 +1,181 @@
+/* Aplica la imagen de fondo a toda la página de autenticación. */
+:global(body) {
+  background:
+    linear-gradient(rgb(10 39 33 / 22%), rgb(10 39 33 / 22%)),
+    url('../assets/campus.png') center / cover fixed;
+}
+
+/* Centra la tarjeta en una pantalla completa. */
+.auth-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 2rem 1rem;
+  background: rgb(243 247 245 / 18%);
+}
+
+/* Define el contenedor visual principal del formulario. */
+.auth-card {
+  width: min(100%, 34rem);
+  padding: 2rem;
+  border: 1px solid rgb(255 255 255 / 72%);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 1.5rem 3rem rgb(18 63 56 / 28%);
+  backdrop-filter: blur(0.25rem);
+}
+
+/* Estiliza la etiqueta pequeña que introduce cada formulario. */
+.eyebrow {
+  color: #397a66;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Mantiene una jerarquía clara para el título del formulario. */
+h1 {
+  margin-top: 0.35rem;
+  color: #123f38;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* Separa el texto descriptivo del formulario. */
+.subtitle {
+  margin: 0.35rem 0 1.75rem;
+  color: #65756f;
+}
+
+/* Organiza los formularios y sus grupos de campos con espaciado uniforme. */
+form,
+.field-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Muestra los datos personales en dos columnas cuando hay espacio. */
+.field-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Agrupa etiqueta, entrada y mensaje de error de cada campo. */
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+/* Permite que algunos campos ocupen todo el ancho disponible. */
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+/* Hace visibles las etiquetas con suficiente contraste. */
+label {
+  color: #29483f;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Define la apariencia y tamaño de los campos de entrada. */
+input,
+select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #ccd8d2;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #18352e;
+  font: inherit;
+}
+
+/* Resalta el campo activo sin quitar el contorno de accesibilidad. */
+input:focus,
+select:focus {
+  border-color: #397a66;
+  outline: 3px solid rgb(57 122 102 / 14%);
+}
+
+/* Señala visualmente los campos con errores de validación. */
+input[aria-invalid='true'],
+select[aria-invalid='true'] {
+  border-color: #b33c3c;
+}
+
+/* Presenta los mensajes de validación en rojo. */
+small {
+  color: #b33c3c;
+  font-size: 0.78rem;
+}
+
+/* Define el botón principal usado por ambos formularios. */
+button {
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.25rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #17604e;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+/* Mejora la respuesta visual al pasar el cursor sobre el botón activo. */
+button:hover:not(:disabled) {
+  background: #104c3d;
+}
+
+/* Informa que el botón no puede activarse mientras se envía la solicitud. */
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+/* Establece el espaciado y tamaño de los mensajes de respuesta. */
+.feedback {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+}
+
+/* Usa verde para confirmar operaciones exitosas. */
+.feedback.success {
+  color: #17604e;
+}
+
+/* Usa rojo para mostrar errores. */
+.feedback.error {
+  color: #b33c3c;
+}
+
+/* Centra el enlace alternativo entre registro e inicio de sesión. */
+.auth-link {
+  margin-top: 1.25rem;
+  color: #65756f;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Destaca el enlace de navegación de autenticación. */
+.auth-link a {
+  color: #17604e;
+  font-weight: 700;
+}
+
+/* Ajusta el formulario a pantallas pequeñas. */
+@media (max-width: 520px) {
+  .auth-card {
+    padding: 1.5rem;
+  }
+
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field-wide {
+    grid-column: auto;
+  }
+}

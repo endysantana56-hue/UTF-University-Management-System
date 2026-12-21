@@ -1,0 +1,11 @@
+@import './base.css';
+
+/* Garantiza que el contenedor raíz ocupe toda la ventana. */
+#app {
+  min-height: 100vh;
+}
+
+/* Elimina el subrayado predeterminado de los enlaces. */
+a {
+  text-decoration: none;
+}

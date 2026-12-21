@@ -1,0 +1,23 @@
+
+# .NET
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# Vue y Node
+**/node_modules/
+**/dist/
+**/.vite/
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+**/secrets.json
+
+# Archivos temporales
+*.log
+.DS_Store
+Thumbs.db
